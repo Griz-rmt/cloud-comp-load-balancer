@@ -1,0 +1,20 @@
+services:
+  app1:
+    build: ./app
+    hostname: server-1
+  app2:
+    build: ./app
+    hostname: server-2
+  app3:
+    build: ./app
+    hostname: server-3
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - app1
+      - app2
+      - app3
